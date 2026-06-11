@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="p-5 mb-4 bg-dark text-white rounded-3 shadow text-center position-relative overflow-hidden" 
+     style="background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1529699211952-734e80c4d42b?q=80&w=1200') center/cover;">
+    <div class="container-fluid py-5">
+        <h1 class="display-4 fw-bold text-warning">♟️ Khulna Chess Club</h1>
+        <p class="fs-4 text-light mx-auto" style="max-width: 700px;">
+            Where Strategy Meets Passion. Join our community of mind warriors, track your local ratings, and compete in standard Swiss tournaments.
+        </p>
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <a asp-controller="Members" asp-action="Index" class="btn btn-warning btn-lg px-4 fw-bold shadow-sm">View Leaderboard</a>
+            <a asp-controller="Tournaments" asp-action="Index" class="btn btn-outline-light btn-lg px-4 shadow-sm">Upcoming Events</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
+    <div class="col">
+        <div class="card h-100 shadow-sm border-0 border-top border-warning border-4">
+            <div class="card-body p-4">
+                <div class="feature-icon bg-warning text-dark rounded-circle d-inline-flex align-items-center justify-content-center fs-3 mb-3" style="width: 50px; height: 50px;">
+                    🏆
+                </div>
+                <h3 class="fs-4 fw-bold text-dark">Live Roster & Ratings</h3>
+                <p class="text-secondary">Browse our active members ranking database. Filter instantly by local standard ratings and official titles.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col">
+        <div class="card h-100 shadow-sm border-0 border-top border-primary border-4">
+            <div class="card-body p-4">
+                <div class="feature-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center fs-3 mb-3" style="width: 50px; height: 50px;">
+                    📅
+                </div>
+                <h3 class="fs-4 fw-bold text-dark">Active Tournaments</h3>
+                <p class="text-secondary">Stay updated with chronological event logs. View entry fees, venues, and registration requirements.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col">
+        <div class="card h-100 shadow-sm border-0 border-top border-success border-4">
+            <div class="card-body p-4">
+                <div class="feature-icon bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center fs-3 mb-3" style="width: 50px; height: 50px;">
+                    📢
+                </div>
+                <h3 class="fs-4 fw-bold text-dark">Club Announcements</h3>
+                <p class="text-secondary">Never miss an update. Read real-time official notices and training schedules posted straight by admins.</p>
+            </div>
+        </div>
+    </div>
+</div>
