@@ -7,9 +7,12 @@
 <h1>Index</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+    <a asp-action="Create" class="btn btn-primary fw-bold text-white shadow-sm">+ Schedule Tournament</a>
+    <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-secondary btn-sm fw-semibold">&larr; Back to Dashboard</a>
+</div>
 </p>
-<table class="table">
+<table id="tournamentsTable" class="table table-striped table-bordered table-hover shadow-sm mt-3">
     <thead>
         <tr>
             <th>
@@ -57,3 +60,22 @@
 }
     </tbody>
 </table>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#tournamentsTable').DataTable({
+                "paging": true,
+                "lengthMenu": [5, 10, 25, 50],
+                "pageLength": 10,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "language": {
+                    "search": "🔍 Filter Events:",
+                    "lengthMenu": "Show _MENU_ tournaments"
+                }
+            });
+        });
+    </script>
+}

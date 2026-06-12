@@ -11,10 +11,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.AspNetCore.Identity.UI.UIFrameworkAttribute("Bootstrap5")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("ChessClub")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c644d168a3318fc5d9a776de3a537cc968eb15b3")]
 [assembly: System.Reflection.AssemblyProductAttribute("ChessClub")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ChessClub")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

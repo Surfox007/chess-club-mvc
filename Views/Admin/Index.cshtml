@@ -1,0 +1,90 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <h1 class="h2 text-dark fw-bold">⚙️ Central Admin Dashboard</h1>
+        <span class="badge bg-danger p-2 fs-6 shadow-sm">Secure Session Active</span>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 bg-warning bg-opacity-10 h-100">
+                <div class="card-body d-flex align-items-center justify-content-between p-4">
+                    <div>
+                        <h6 class="text-uppercase text-secondary fw-bold mb-1" style="font-size: 0.8rem;">Total Members</h6>
+                        <h2 class="display-6 fw-bold text-dark m-0">@ViewBag.MemberCount</h2>
+                    </div>
+                    <div class="fs-1 text-warning">♟️</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 bg-primary bg-opacity-10 h-100">
+                <div class="card-body d-flex align-items-center justify-content-between p-4">
+                    <div>
+                        <h6 class="text-uppercase text-secondary fw-bold mb-1" style="font-size: 0.8rem;">Tournaments Scheduled</h6>
+                        <h2 class="display-6 fw-bold text-dark m-0">@ViewBag.TournamentCount</h2>
+                    </div>
+                    <div class="fs-1 text-primary">🏆</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 bg-success bg-opacity-10 h-100">
+                <div class="card-body d-flex align-items-center justify-content-between p-4">
+                    <div>
+                        <h6 class="text-uppercase text-secondary fw-bold mb-1" style="font-size: 0.8rem;">Active Notices</h6>
+                        <h2 class="display-6 fw-bold text-dark m-0">@ViewBag.AnnouncementCount</h2>
+                    </div>
+                    <div class="fs-1 text-success">📢</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="fs-4 fw-bold text-dark mb-3">Management Modules</h3>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 card-hover">
+                <div class="card-body p-4 d-flex flex-column">
+                    <h4 class="card-title fw-bold text-dark mb-2">Member Records</h4>
+                    <p class="card-text text-secondary flex-grow-1">Add new chess players, modify current dynamic skill ratings, track titles, and view the entire roster database.</p>
+                    <a asp-controller="Members" asp-action="Index" class="btn btn-warning w-100 fw-bold mt-3 shadow-sm">Manage Members &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 card-hover">
+                <div class="card-body p-4 d-flex flex-column">
+                    <h4 class="card-title fw-bold text-dark mb-2">Tournament Schedules</h4>
+                    <p class="card-text text-secondary flex-grow-1">Set up new club events, organize operational venues, change entry fee logs, and track scheduled dates.</p>
+                    <a asp-controller="Tournaments" asp-action="Index" class="btn btn-primary w-100 fw-bold mt-3 text-white shadow-sm">Manage Tournaments &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 card-hover">
+                <div class="card-body p-4 d-flex flex-column">
+                    <h4 class="card-title fw-bold text-dark mb-2">Notice Board Feed</h4>
+                    <p class="card-text text-secondary flex-grow-1">Publish news updates, broadcast training schedules, and modify old alerts displayed to public visitors.</p>
+                    <a asp-controller="Announcements" asp-action="Index" class="btn btn-success w-100 fw-bold mt-3 shadow-sm">Manage Announcements &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-hover {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    }
+</style>

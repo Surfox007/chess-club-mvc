@@ -7,7 +7,10 @@
 <h1>Index</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+    <a asp-action="Create" class="btn btn-success fw-bold shadow-sm">+ Publish Notice</a>
+    <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-secondary btn-sm fw-semibold">&larr; Back to Dashboard</a>
+</div>
 </p>
 <table class="table">
     <thead>

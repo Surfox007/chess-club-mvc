@@ -1,0 +1,38 @@
+﻿@model IEnumerable<ChessClub.Models.Announcement>
+
+@{
+    ViewData["Title"] = "Club Announcements";
+}
+
+<div class="container py-4" style="max-width: 800px;">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-dark">📢 Official Notice Board</h1>
+        <p class="text-secondary fs-5">Stay updated with real-time news, schedule adjustments, and club announcements.</p>
+        <hr class="mx-auto bg-success border-success" style="width: 80px; height: 3px;">
+    </div>
+
+    <div class="d-flex flex-column gap-4">
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <p class="text-muted fs-5">The notice board is currently empty.</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 fw-bold">Official Update</span>
+                            <small class="text-muted">📅 @item.DatePosted.ToString("dd MMM yyyy hh:mm tt")</small>
+                        </div>
+                        <h3 class="h4 fw-bold text-dark mb-3">@item.Title</h3>
+                        <p class="text-secondary m-0" style="white-space: pre-line; line-height: 1.6;">@item.Content</p>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
